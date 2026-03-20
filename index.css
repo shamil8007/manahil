@@ -1,0 +1,90 @@
+{ margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  font-family: system-ui, sans-serif;
+  color: white;
+  overflow: hidden; /* fireworks bahar na nikle */
+  position: relative;
+}
+
+.center-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.countdown-container {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2.5rem 3.5rem;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.2);
+  z-index: 3;
+  position: relative;
+}
+
+.countdown {
+  display: flex;
+  gap: 20px;
+}
+
+.unit {
+  background: rgba(0,0,0,0.45);
+  border-radius: 14px;
+  padding: 20px 26px;
+  min-width: 100px;
+  text-align: center;
+}
+
+.number { font-size: 4.2rem; font-weight: 800; }
+.label { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; }
+
+/* Fireworks canvas pura screen pe */
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Happy Birthday message (shuru mein hidden) */
+.happy-message {
+  display: none;
+  font-size: 4.5rem;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 20px #ff4500, 0 0 40px #ff0000;
+  margin-top: 2rem;
+  animation: pulse 2s infinite;
+  z-index: 3;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  h1 { font-size: 2.6rem; }
+  .number { font-size: 3rem; }
+  .unit { min-width: 80px; padding: 16px 20px; }
+  .countdown { gap: 12px; }
+  .happy-message { font-size: 3rem; }
+}

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wife janeman " Manahil Zahra " ✨</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            min-height:100vh;
+            background: linear-gradient(135deg, #ffd1dc 0%, #e6e6fa 25%, #ffefd5 50%, #e6e6fa 75%, #ffd1dc 100%);
+            background-size:400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            font-family:'Quicksand', sans-serif;
+            color:#4a4a4a;
+            overflow-x:hidden;
+            position:relative;
+        }
+        .kawaii-floaties .kawaii-item {
+            position:absolute; font-size:clamp(1.8rem, 5vw, 4rem);
+            animation:floatKawaii 18s linear infinite;
+            opacity:0.7;
+        }
+        @keyframes gradientFlow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+        .magic-sparkles, .floating-hearts, .falling-petals {
+            position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+        }
+
+        .sparkle {
+            position:absolute; width:6px; height:6px; border-radius:50%; background:white;
+            animation:twinkle 4s ease-in-out infinite; opacity:0;
+        }
+        @keyframes twinkle { 0%,100% {opacity:0; transform:scale(0.5);} 50% {opacity:0.8; transform:scale(1);} }
+
+        .heart {
+            position:absolute; font-size:2rem; color:rgba(255,105,180,0.7);
+            animation:floatHeart 8s ease-in-out infinite;
+            animation-delay:calc(var(--delay)*1s);
+        }
+        @keyframes floatHeart { 0%{transform:translate(var(--start-x,0),100vh) rotate(0deg);} 100%{transform:translate(var(--end-x,0),-100vh) rotate(720deg); opacity:0;} }
+
+        .petal {
+            position:absolute; width:20px; height:30px;
+            background:radial-gradient(circle, #ff69b4, #ff1493);
+            border-radius:50% 0 50% 50%; opacity:0.7;
+            animation:fall linear infinite; box-shadow:0 0 10px rgba(255,105,180,0.6);
+        }
+        @keyframes fall { 0%{transform:translateY(-100vh) rotate(0deg);} 100%{transform:translateY(100vh) rotate(720deg);} }
+
+        .welcome { text-align:center; padding:6rem 2rem 4rem; position:relative; z-index:3; }
+        .welcome h1 { font-family:'Dancing Script',cursive; font-size:5rem; color:#ff69b4; text-shadow:3px 3px 10px rgba(255,105,180,0.4); margin-bottom:1.5rem; }
+        .welcome p { font-size:1.4rem; max-width:700px; margin:0 auto; line-height:1.8; color:#555; }
+
+        .love-quote { font-family:'Dancing Script',cursive; font-size:2.5rem; color:#ff69b4; text-shadow:0 0 15px rgba(255,105,180,0.7); margin:2rem auto; max-width:800px; opacity:0; text-align:center; }
+
+        .reveal-button, .goodbye-button, .music-button {
+            background:linear-gradient(45deg,#ff69b4,#ff1493); color:white; border:none; padding:1.2rem 3rem;
+            font-size:1.5rem; border-radius:60px; cursor:pointer; box-shadow:0 8px 25px rgba(255,105,180,0.6);
+            margin:1rem; transition:all 0.4s; font-family:'Dancing Script',cursive;
+        }
+        .reveal-button:hover, .goodbye-button:hover { transform:scale(1.1); box-shadow:0 12px 35px rgba(255,105,180,0.8); }
+.secret-message {
+    opacity: 0;
+    transform: scale(0.8);
+}
+        .secret-message span{
+      
+display:block;
+opacity:0;
+transform:translateY(20px);
+margin-bottom:6px;
+}
+        
+
+        .gallery-container, .teddy-gallery { max-width:1400px; margin:0 auto; padding:4rem 2rem; text-align:center; position:relative; z-index:3; }
+        .gallery-container h2, .teddy-gallery h2 { font-family:'Dancing Script',cursive; font-size:3.5rem; color:#ff69b4; margin-bottom:3rem; }
+
+        .memory-grid, .teddy-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:2.5rem; }
+        .memory-card, .teddy-card {
+            background:rgba(255,255,255,0.92); border-radius:24px; padding:1.5rem; box-shadow:0 12px 30px rgba(0,0,0,0.12);
+            transition:all 0.5s ease; overflow:hidden; text-align:center;
+        }
+        .memory-card:hover, .teddy-card:hover { transform:translateY(-12px); box-shadow:0 20px 40px rgba(255,105,180,0.3); }
+
+        .memory-card img, .teddy-card img {
+            width:100%; height:280px; object-fit:cover; border-radius:18px; margin-bottom:1rem;
+            box-shadow:0 8px 20px rgba(0,0,0,0.15); image-rendering:crisp-edges;
+        }
+        .teddy-card img { height:320px; object-fit:contain; }
+
+        .memory-card h3 { font-size:1.6rem; color:#ff69b4; margin-bottom:0.6rem; }
+        .memory-card p, .teddy-card p { font-size:1.1rem; color:#666; }
+        .teddy-card p { font-size:1.4rem; color:#ff69b4; font-weight:bold; }
+
+        .music-button { position:fixed; bottom:20px; right:20px; padding:1rem; border-radius:50%; font-size:1.5rem; z-index:100; }
+
+        .goodbye-button { position:fixed; bottom:40px; left:50%; transform:translateX(-50%); z-index:100; }
+
+        @media (max-width:768px) {
+            .welcome h1 { font-size:3.5rem; }
+            .gallery-container h2, .teddy-gallery h2 { font-size:2.8rem; }
+            .memory-card img, .teddy-card img { height:220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magic-sparkles"></div>
+    <div class="floating-hearts"></div>
+    <div class="falling-petals"></div>
+
+    <section class="welcome">
+        <img src="https://i.pinimg.com/originals/05/60/5c/05605c1b5137c1e5f9f47c60955de996.jpg" 
+             alt="Cute teddy bear couple hugging with hearts" class="teddy-header" loading="lazy">
+
+        <h1>Happy Birthday Meri Piyari Manahil Zahra 🧸💕✨</h1>
+        <p>You're my forever, my everything. Thank you for lighting up my world every single day.And this song for you ✨</p>
+        
+        <div id="love-quote" class="love-quote"></div>
+        
+        <button id="reveal-btn" class="reveal-button">Reveal My Secret Message 💌</button>
+        <div id="secret-message" class="secret-message">
+
+<span>In English We Say:</span>
+<span>Happy Happy birthday to you 🎂</span>
+<span>Happy Birthday to you 🍰🎉</span>
+<span>Happy Birthday 🎁🎂</span>
+<span>Dear Manahil Zahra 🎂🎈🎉</span>
+<span>Happy birthday to you 🍰🎉</span>
+<span>HAVE A BLESSED BIRTHDAY MY DEAR.. 🥰🦋</span>
+
+<span>But In Urdu We Say:</span>
+<span>یہ خودی یہ لبوں کی ہنسی مبارک ہو</span>
+<span>تمہیں یہ سالگرہ کی خوشی مبارک ہو ♥️</span>
+<span>کبھی نہ آئے کوئی غم قریب تمہارے</span>
+<span>جہاں میں سب سے اچھے ہو نصیب تمہارے ♥️</span>
+<span>خلوص پیار بھری زندگی مبارک</span>
+<span>تمہیں یہ سالگرہ مبارک ♥️</span>
+<span>یہ بے خودی یہ لبوں کی ہنسی مبارک ہو</span>
+<span>تمہیں یہ سالگرہ کی خوشی مبارک ہو ♥️</span>
+<span>تمہیں یہ سالگرہ مبارک ♥️</span>
+<span>تمہیں یہ خوشی بھری زندگی مبارک ♥️</span>
+
+<span>Han to 1 bar Phir apko Janam din Mubarak oops Yani Salghira mubarak 🤭</span>
+<span>Phir ap khie ga janam din Kia hota ha</span>
+<span>To Barty ha aghy apko salghira Mubarak Meri Jan ❤️</span>
+<span>Me bht kush hoo ke ap iss din sirf Mera Lia aie</span>
+<span>Thanks God ke Allah pakh ne apko Meri Zindagi me Likha</span>
+<span>Me sab SA Bari kushi tum hoo janeman ❤️</span>
+<span>Or me Kudha Ka lakh lakh sukar krta hoo</span>
+
+<span>Ke ap iss duniya me aie iss bhany 1 poetry hojie :</span>
+<span>Me Ek raat ek baat likhunga,</span>
+<span>Tujhe mere saath likhunga 🥀💫</span>
+<span>Bada sa chand aur thandi hawayein 🌕🍃</span>
+<span>Phir tere haath mein apna haath likhunga 🤝💖</span>
+
+<span>Happy wala Birthday 🎂 🎂</span>
+<span>Dear Sakun e Qalb</span>
+<span>May Allah shower his Endless blessing on you ❤️</span>
+
+<span>Apke birthday Ka din Mera Lia 1 khaas muqadas Doa ki qabooliyat ki trah ha 💕</span>
+<span>Meri duaeey Apke saat ha Apko Zindagi hamesa muhabbato SA Bari howi hoo ❤️</span>
+<span>Apke dill ki duniya hamesa muhabbato SA saji Raha</span>
+<span>Apkk anko ki chamakh ta hayat ♾️ Raha</span>
+
+<span>Allah pakh Meri shezadi ki bht sari kuhsiya de</span>
+<span>Apki har wish Puri kre or apko bht Sari kamiyabi de Ameen 💕</span>
+
+<span>I love you soo soo soo much 💖</span>
+<span>Love you Mano ❤️</span>
+
+<span>Janeman I love you 😘 ap hi na muja bht Sara piyar dia</span>
+<span>Ap hi ke saat rhaa kr me kudh KO Acha mehsoos krta hoon</span>
+<span>Apse har baaat share krke Mera dill Ka bojh halka hojata ha</span>
+
+<span>1 or year ghuzar gya hamra 1 dosry ke saat</span>
+<span>Ab 1 or best year ki umeed ha ❤️</span>
+
+<span>Apne iss year bht SA ghaam be dekhy</span>
+<span>Janeman purani baato KO bula doo</span>
+<span>Hosla rakhy janeman 💕</span>
+
+<span>Ab chalty ha Tora funny baat pe 😂</span>
+<span>Gift 🎁 be le loo 🤭</span>
+<span>🌹 Flower be le loo</span>
+<span>Mera dill ❤️ be le loo</span>
+
+<span>Apun greeb ha ray 🤭</span>
+<span>Website kesa lagha feedback zaroor dena</span>
+
+<span>Chalo ab birthday wish be krdia 🎂</span>
+<span>Suba fresh hokr pic bejhna 😏</span>
+
+<span>Chalo bht krlia maazq 😂</span>
+
+<span>Eid Mubarak to you Jani ❤️💓💋</span>
+<span>Happy Eid Mubarak again ❣️</span>
+
+<span>You are the most favourite person in my life 💖</span>
+<span>This day I wanna Thank you for being My life 💋</span>
+<span>I wanted to make you feel special 💓</span>
+
+<span>I love you For ever 💖</span>
+<span>I love you Always 💋</span>
+
+<span>Once Again</span>
+<span>Happy Birthday to you Mano ❤️🎂</span>
+
+</div>
+       
+    
+    </section>
+
+    <section class="gallery-container">
+        <h2> Apki  Beautiful Memories 💕</h2>
+    
+    <section class="teddy-gallery">
+        <h2>MY jan 💞on 2006</h2>
+        <div class="teddy-grid">
+            <div class="teddy-card">
+                <img src="d2.jpeg" alt="Teddy Hug" loading="lazy">
+                <p>jab meri jan is duniya me aya ek choti si pari na aankh kholi.aur sab kuch badal dia or meri zindagi ka sab sa kupsurat hissa paida howa. Or ajh wahi sitara meri zindagi roshan kraha hai💖</p>
+            </div>
+            <!-- Add more teddies -->
+        </div>
+    </section>
+ <section class="teddy-gallery">
+        <h2>APKI PIYARI SI EYES 💞</h2>
+        <div class="teddy-grid">
+            <div class="teddy-card">
+                <img src="d1.jpeg" alt="Teddy Hug" loading="lazy">
+                <p>    💖</p>
+            </div>
+            <!-- Add more teddies -->
+        </div>
+    </section>
+               <section class="teddy-gallery">
+        <h2>Meri jan ke kupsurat Hands 💞</h2>
+        <div class="teddy-grid">
+            <div class="teddy-card">
+                <img src="hand.jpeg" alt="Teddy Hug" loading="lazy">
+                <p>apke kupsurat sa hath narm sa softy sa hath 💖</p>
+            </div>
+            <!-- Add more teddies -->
+        </div>
+    </section>      
+                    <section class="teddy-gallery">
+        <h2>MY jan on 2026 💞</h2>
+        <div class="teddy-grid">
+            <div class="teddy-card">
+                <img src="d2.jpg" alt="Teddy Hug" loading="lazy">
+                <p>dekho itni bari hogye hoo pata hi ni chala MassAllah meri jan kitni kupsurat hai .2006 sa le kr 2026 tk har phal apke saat amazing raha .Ajh tum 20 year ka hogya Mubarak hoo Doa ha ke Allah pak apko Salamt rakhy💖</p>
+            </div>
+            <!-- Add more teddies -->
+        </div>
+    </section> 
+
+    <!-- Allah Hafiz Jan Button -->
+    <button id="goodbye-btn" class="goodbye-button">Allah Hafiz Jan 💕 Take Care AND Eid Mubarak</button>
+
+    <script>
+      const kawaiiItems = ['🧸', '🐻', '💞', '🎀', '❤️', '🫶', '🌸'];
+        function createKawaii() {
+            const item = document.createElement('div');
+            item.className = 'kawaii-item';
+            item.textContent = kawaiiItems[Math.floor(Math.random()*kawaiiItems.length)];
+            item.style.left = Math.random()*100 + 'vw';
+            item.style.top = Math.random()*100 + 'vh';
+            item.style.setProperty('--delay', Math.random()*10);
+            item.style.animationDuration = (Math.random()*20 + 15)+'s';
+            document.querySelector('.kawaii-floaties').appendChild(item);
+            setTimeout(()=>item.remove(),25000);}
+        // Sparkles
+        function createSparkle() {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            s.style.left = Math.random()*100 + 'vw';
+            s.style.top = Math.random()*100 + 'vh';
+            s.style.animationDuration = (Math.random()*3 + 2)+'s';
+            document.querySelector('.magic-sparkles').appendChild(s);
+            setTimeout(()=>s.remove(),5000);
+        }
+        setInterval(createSparkle,300);
+
+        // Hearts
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '🧸             ❤️        🐻   '
+            h.style.left = Math.random()*100 + 'vw';
+            h.style.setproperty= (Math.random()*200-100)+'vw';
+            h.style.setproperty = (Math.random()*200-100)+'vw';
+            h.style.setproperty = Math.random()*5;
+            document.querySelector('.floating-hearts').appendChild(h);
+            setTimeout(()=>h.remove(),10000);
+        }
+        setInterval(createHeart,1500);
+
+        // Petals
+        function createPetal() {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.style.left = Math.random()*100 + 'vw';
+            p.style.animationDuration = (Math.random()*10 + 10)+'s';
+            p.style.animationDelay = Math.random()*5 + 's';
+            p.style.opacity = Math.random()*0.5 + 0.5;
+            document.querySelector('.falling-petals').appendChild(p);
+            setTimeout(()=>p.remove(),20000);
+        }
+         
+        
+        setInterval(createPetal,400);
+
+        
+        const quotes = [
+            "Aye hoo meri zindagi main tum bahar ban ke  💖",
+            "Aye hoo meri zindagi main tum bahar ban ke✨",
+            "Mera dill me yohi rehna  😘",
+            "  Hye 💞",
+            "Mera dill me yohi rehna tum ❤️",
+            "Piyar Piyar ban ke  ❤️",
+            "Aye hoo meri zindagi maim tum bahar ban ke✨"
+            
+        ];
+          
+           
+        const quoteEl = document.getElementById('love-quote');
+        let qi = 0;
+        function showQuote() {
+            quoteEl.textContent = quotes[qi];
+            gsap.to(quoteEl,{opacity:1,duration:2,ease:"power2.out"});
+            setTimeout(()=>{
+                gsap.to(quoteEl,{opacity:0,duration:1,onComplete:()=>{
+                    qi = (qi+1)%quotes.length;
+                    showQuote();
+                }});
+            },6000);
+        }
+        showQuote();
+
+        // Secret Message
+        document.getElementById('reveal-btn').onclick = () => {
+
+    const lines = document.querySelectorAll('#secret-message span');
+
+    // box show
+    gsap.to('#secret-message', {
+        opacity:1,
+        scale:1,
+        duration:1
+    });
+
+    // button hide
+    gsap.to('#reveal-btn',{opacity:0});
+
+    // ✨ MAIN MAGIC (line by line)
+    gsap.to(lines, {
+        opacity:1,
+        y:0,
+        duration:0.8,
+        stagger:0.4   // 🔥 ye sabse important hai
+    });
+};
+        
+const secretLines = [
+            "In English We Say:",
+            "Happy Happy birthday to you 🎂",
+            "Happy Birthday to you 🍰🎉",
+            "Happy Birthday 🎁🎂",
+            "Dear Manahil Zahra 🎂🎈🎉",
+            "Happy birthday to you 🍰🎉",
+            "HAVE A BLESSED BIRTHDAY MY DEAR.. 🥰🦋",
+            "",
+            "But In Urdu We Say:",
+            "یہ خودی یہ لبوں کی ہنسی مبارک ہو",
+            "تمہیں یہ سالگرہ کی خوشی مبارک ہو ♥️",
+            // ... baqi saari lines yahan daal dena (copy paste from your original)
+            "Once Again",
+            "Happy Birthday to you Mano ❤️🎂"
+        ];
+        // Music
+        const music = document.getElementById('bg-music');
+        document.getElementById('music-btn').addEventListener('click',()=>{
+            if(music.paused){ music.play(); musicBtn.textContent='Pause Music 🎵'; }
+            else{ music.pause(); musicBtn.textContent='Play Sweet Music 🎶'; }
+        });
+
+        // Allah Hafiz Jan – Close Tab
+        document.getElementById('goodbye-btn').addEventListener('click',()=>{
+            gsap.to('body',{opacity:0,duration:2.5,ease:"power2.in",onComplete:()=>{
+                window.close();
+                // Agar close nahi hua to message
+                const msg = document.createElement('div');
+                msg.innerHTML = `<div style="position:fixed;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3rem;font-family:'Dancing Script',cursive;z-index:9999;">
+                    <p>Allah Hafiz Meri Jan 💖  And Eid Mubarak 😘 </p>
+                    <p style="font-size:1.8rem;margin-top:1rem;">Milte hain jald... I love you Manahil Zahra ✨</p>
+                </div>`;
+                document.body.appendChild(msg);
+            }});
+        });
+
+        // Scroll Animations
+        gsap.from('.welcome h1',{opacity:0,y:50,duration:1.5,ease:"back.out(1.7)"});
+        gsap.from('.welcome p',{opacity:0,y:30,duration:1.5,delay:0.5});
+        gsap.utils.toArray('.memory-card, .teddy-card').forEach((c,i)=>{
+            gsap.from(c,{opacity:0,y:100,duration:1.2,delay:i*0.15,ease:"back.out(1.5)",
+                scrollTrigger:{trigger:c,start:"top 85%"}});
+        });
+    </script>
+</body>
+</html>

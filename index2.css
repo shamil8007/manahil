@@ -1,0 +1,65 @@
+css
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: system-ui, -apple-system, sans-serif;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 3.2rem;
+  margin: 0.8em 0 0.4em;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.countdown-container {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.countdown {
+  display: flex;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  background: rgba(0,0,0,0.35);
+  border-radius: 12px;
+  padding: 18px 22px;
+  min-width: 90px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.number {
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.label {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 500px) {
+  h1 { font-size: 2.4rem; }
+  .number { font-size: 2.8rem; }
+  .unit { min-width: 70px; padding: 14px 16px; }
+  .countdown { gap: 12px; }
+  .countdown-container { padding: 1.8rem 2rem; }
+}

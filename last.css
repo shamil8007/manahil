@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd1dc 0%, #e6e6fa 25%, #ffefd5 50%, #e6e6fa 75%, #ffd1dc 100%);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    color: #4a4a4a;
+    position: relative;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Sparkles */
+.magic-sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle 4s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.8; transform: scale(1); }
+}
+
+/* Floating Hearts */
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(255, 105, 180, 0.7);
+    animation: floatHeart 8s ease-in-out infinite;
+    animation-delay: calc(var(--delay) * 1s);
+}
+
+@keyframes floatHeart {
+    0% { transform: translate(var(--start-x, 0), 100vh) rotate(0deg); }
+    100% { transform: translate(var(--end-x, 0), -100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    z-index: 3;
+}
+
+.welcome h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;
+    color: #ff69b4;
+    text-shadow: 3px 3px 10px rgba(255, 105, 180, 0.4);
+    margin-bottom: 1.5rem;
+}
+
+.welcome p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Memory Cards */
+.memory-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    position: relative;
+    z-index: 3;
+}
+
+.memory-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 24px;
+    padding: 1.8rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+    text-align: center;
+}
+
+.memory-card:hover {
+    transform: translateY(-15px) scale(1.04);
+    box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+}
+
+.memory-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    image-rendering: crisp-edges;
+}
+
+.memory-card h3 {
+    font-size: 1.6rem;
+    color: #ff69b4;
+    margin-bottom: 0.8rem;
+}
+
+.memory-card p {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* Teddy Love Section */
+.teddy-love {
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 3;
+}
+
+.teddy-love img {
+    max-width: 400px;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(255, 105, 180, 0.5);
+    image-rendering: crisp-edges;
+    margin-bottom: 2rem;
+}
+
+.teddy-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #ff69b4;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .welcome h1 { font-size: 3.5rem; }
+    .welcome p { font-size: 1.2rem; }
+    .teddy-love img { max-width: 300px; }
+    .teddy-text { font-size: 2.8rem; }
+}
+
+
+
